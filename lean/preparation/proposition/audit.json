@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes one-element posets, chains, antichains, and A equal to P. If P is empty there can be no A satisfying A.Nonempty.",
+      "clause": "finite-poset-and-nonempty-subset",
+      "conclusion": "Every eligible ambient poset and ideal must satisfy the same lower bound. The witness quantified in the following lines is chosen separately for each A.",
+      "definitions": "The Fintype and PartialOrder instances give the finite carrier and its order. Finset P represents a subset without counting repetitions.",
+      "dependencies": "Mathlib supplies Fintype, PartialOrder and Finset. The target ranges over posets through these instances without additional structural assumptions.",
+      "hypotheses": "The frozen manuscript makes A nonempty so that the finite maximum in equation (14) is defined. A.Nonempty expresses that same condition.",
+      "nonvacuity": "A one-element poset with A equal to the entire carrier meets both assumptions. Its unique extension gives rank one and equality in the bound.",
+      "quantifiers": "Equation (14) quantifies over every ambient finite poset and every ideal within it. In Lean P and the finite subset A are universally quantified.",
+      "scope_and_credit": "Aires and Kahn state the universal ideal bound in their paper and attribute the conjecture to Jeff Kahn in the paragraph preceding (14).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For x equal to y the implication is the identity on membership. The whole carrier meets the condition, and an antichain admits every subset.",
+      "clause": "downward-closure",
+      "conclusion": "The predicate admits exactly the downsets to which (14) applies. It imposes no condition on how the elements of A are ordered by a random extension.",
+      "definitions": "Page 5 defines an ideal by strict downward closure. The manuscript and Lean use weak order, with reflexivity covering the equality case.",
+      "dependencies": "PartialOrder supplies the relation on P and the equivalence of weak order with strict order or equality. Finset membership is taken in A.",
+      "hypotheses": "Membership of the upper element y and the ambient relation x ≤ y force membership of x. This is conjoined logically with the separate nonempty premise.",
+      "nonvacuity": "The lower singleton of a two-element chain is a proper ideal, so the hypothesis permits A strictly smaller than P even for a comparable pair.",
+      "quantifiers": "The closure condition tests all pairs x and y in the ambient poset. Lean binds both variables universally inside the hypothesis on A.",
+      "scope_and_credit": "The ideal definition is from the Usage subsection on p. 5 of the Aires–Kahn paper. Its weak-order formulation preserves the authors’ domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A chain gives one extension, while an antichain gives all bijections. The empty carrier has the empty extension and provides no eligible nonempty ideal.",
+      "clause": "uniform-linear-extensions",
+      "conclusion": "The filtered functions correspond one-for-one to the extensions in the paper by adding one to each position. Their equal weights are implemented by the subsequent arithmetic average.",
+      "definitions": "An order-preserving bijection is strictly monotone on strictly comparable elements by injectivity. Conversely, strict monotonicity entails preservation of weak order in a partial order.",
+      "dependencies": "Mathlib provides the finite function space and the predicates Function.Bijective and StrictMono. Classical decidability permits the finite filter.",
+      "hypotheses": "This construction uses the ambient finite partial order and its cardinality. The extension family is independent of the particular ideal A.",
+      "nonvacuity": "Every finite poset has a linear extension by successively listing a minimal remaining element. Consequently the filtered family is nonempty.",
+      "quantifiers": "Finset.univ covers all functions from the entire ambient P to its finite position type. Filtering leaves each eligible extension exactly once.",
+      "scope_and_credit": "The paper introduces order-preserving bijections to one-based positions and the uniform distribution on extensions on p. 1 and repeats uniform sampling on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If there is a unique extension, the average equals the position in that extension. At a position of zero in Fin, the summand is one.",
+      "clause": "expected-one-based-rank",
+      "conclusion": "The real-valued function equals the average height h(x) defined on p. 5. Its argument in the target is a witness belonging to A.",
+      "definitions": "The sum converts each zero-based Fin position to a real number and adds one. Dividing by the family size gives the one-based expected rank.",
+      "dependencies": "The average uses the preceding filtered extension family, finite summation, and real division. The uniform expectation needs no continuous measure model.",
+      "hypotheses": "The ambient P is finite and partially ordered, so the finite extension family exists. The rank definition adds no restriction on x or on A.",
+      "nonvacuity": "The denominator is the positive number of extensions of a finite partial order. Every summand for an actual element x is a positive rank.",
+      "quantifiers": "The rank is defined for each element x of the ambient P. Its average ranges over the entire extension family for that same P.",
+      "scope_and_credit": "The subscript P makes the manuscript’s ambient sampling explicit. The underlying average-height statistic is the one defined by Aires and Kahn.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton contributes its sole element. An antichain contributes every member of A, and a nonempty finite chain contributes its greatest member.",
+      "clause": "maximal-elements-within-A",
+      "conclusion": "The resulting Finset has cardinality equal to the number denoted by |max(A)| in the paper, which is subtracted on the right-hand side of (14).",
+      "definitions": "An element is maximal in the induced order on A exactly when no element of A lies strictly above it. The finite filter encodes this criterion.",
+      "dependencies": "The definition uses strict comparison on P and the finset filter on A. Classical logic supplies decidability of the filter predicate.",
+      "hypotheses": "Maximality uses the inherited partial order and the chosen finite set. The proof obligation separately assumes nonemptiness and downwards closure.",
+      "nonvacuity": "A nonempty finite poset has a maximal element. In a branching ideal multiple incomparable maxima can contribute to the cardinality term.",
+      "quantifiers": "The filter considers candidate elements x in A and tests every y in A for whether x is strictly below it in the ambient order.",
+      "scope_and_credit": "The sets max(X) and min(X) are introduced for subsets X of P on p. 5 of the paper. The target uses max(A) in precisely that sense.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The A = P special case remains included, as do proper ideals. For a one-element ideal the right-hand side is one and the one-based rank is at least one.",
+      "clause": "maximum-expected-rank-lower-bound",
+      "conclusion": "The witness has rank at least the bound, so the maximum has at least that rank. Conversely the maximum is an attained value, yielding a witness at or above the same bound.",
+      "definitions": "The right-hand side of the manuscript counts all elements of A and subtracts the count of its maximal elements. Lean casts both cardinalities to the reals before subtraction and adds one.",
+      "dependencies": "The equivalence uses maximum attainment on a nonempty finite set of real values, together with the rank and maximal-element definitions above.",
+      "hypotheses": "The nonempty downset premise ensures that there is an attained maximum over A. The ambient poset supplies the distribution even for a proper ideal.",
+      "nonvacuity": "The right-hand side is at least one because the maximal-element set is contained in A. Proper ideals can have larger bounds, such as a two-element initial segment of a chain.",
+      "quantifiers": "After universally binding P and A and assuming both premises, Lean asks for some x in A. A maximizer of the finite nonempty rank set supplies such a witness if (14) holds.",
+      "scope_and_credit": "This is equation (14) of Jeff Kahn’s conjecture as recorded in the joint paper. The following gap inequality is a consequence and the following deficit question is a weaker separate problem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "515e3e32decf6b61dbfa2ab784cc11ac5fba114984d4b5bfdf709dd8452d64bc",
+  "repository": "lean4human/L4H-20261210-044333-F543-AiresKahnIdealMaximumExpectedRank",
+  "reviewer_operation": "site-review-LfOeeqQQD-GZs8mN5r6jsrWtD5swYvuj35DWbtC3Wus",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen theorem sentence and inequality cover all of equation (14) on p. 7. The definitions on pp. 1 and 5 fix the finite ambient partial order, uniform one-based linear extensions, average height, ideal, and maximal-element set. The six clauses account for each of those objects, the nonempty domain implicit in the maximum, and the complete inequality with its constants and direction. The immediately following statements describe a gap consequence, the whole-poset special case, and separate weaker deficit questions.",
+  "source_digest": "b371dfa18409c59c4e0ae9336262957a1bc623a68cacb58d3ff21f594ffe7f9e",
+  "target_id": "proposition"
+}

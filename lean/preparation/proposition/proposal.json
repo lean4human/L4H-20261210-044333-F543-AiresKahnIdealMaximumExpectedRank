@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every finite poset \\(P\\) and every nonempty ideal \\(A\\) of \\(P\\),",
+      "id": "finite-poset-and-nonempty-subset",
+      "lean_fragment": "  ∀ (P : Type*) [Fintype P] [PartialOrder P] (A : Finset P),\n    A.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset \\(A\\subseteq P\\) is an ideal if \\(y\\in A\\) and \\(x\\le_P y\\) imply \\(x\\in A\\).",
+      "id": "downward-closure",
+      "lean_fragment": "    (∀ {x y : P}, x ≤ y → y ∈ A → x ∈ A) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose an order-preserving bijection \\(f:P\\to\\{1,\\ldots,n\\}\\) uniformly from all linear extensions of \\(P\\)",
+      "id": "uniform-linear-extensions",
+      "lean_fragment": "noncomputable def AiresKahnIdeal.linearExtensions (P : Type*) [Fintype P] [PartialOrder P] :\n    Finset (P → Fin (Fintype.card P)) := by\n  classical\n  exact Finset.univ.filter (fun f => Function.Bijective f ∧ StrictMono f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "define \\(h_P(x)=\\mathbb{E}[f(x)]\\).",
+      "id": "expected-one-based-rank",
+      "lean_fragment": "noncomputable def AiresKahnIdeal.expectedRank {P : Type*} [Fintype P] [PartialOrder P]\n    (x : P) : ℝ :=\n  let extensions := AiresKahnIdeal.linearExtensions P\n  (extensions.sum fun f => ((f x).val : ℝ) + 1) / (extensions.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\max(A)\\) be the set of elements maximal within \\(A\\).",
+      "id": "maximal-elements-within-A",
+      "lean_fragment": "noncomputable def AiresKahnIdeal.maximalElements {P : Type*} [PartialOrder P]\n    (A : Finset P) : Finset P := by\n  classical\n  exact A.filter (fun x => ∀ y ∈ A, ¬ x < y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\max_{x\\in A} h_P(x)\\ge |A|-|\\max(A)|+1.",
+      "id": "maximum-expected-rank-lower-bound",
+      "lean_fragment": "    ∃ x ∈ A,\n      (A.card : ℝ) - ((AiresKahnIdeal.maximalElements A).card : ℝ) + 1 ≤\n        AiresKahnIdeal.expectedRank x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2c45a48294d66b940f51947c30f63e79713a4ce",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses equation (14) via the existence of an element in each nonempty ideal whose expected rank reaches the proposed bound. It encodes the uniform average using one-based positions within extensions of the entire ambient poset.",
+      "credit": "Max Aires and Jeff Kahn record the conjecture in arXiv:2509.11549v1 and attribute it to Jeff Kahn, citing earlier appearances in references [8] and [4]. They credit the log-concavity used in the whole-poset case to Richard Stanley via Lemma 5.2(a).",
+      "motivation": "Aires and Kahn relate large differences between successive expected positions to the width of a poset. Conjecture 2.11 would give an explicit bound by controlling each ideal through its maximal elements.",
+      "statement": "Prove that for every finite poset \\(P\\) and every nonempty ideal \\(A\\) of \\(P\\),\n\\[\n\\max_{x\\in A} h_P(x)\\ge |A|-|\\max(A)|+1.\n\\]",
+      "title": "Aires–Kahn Conjecture 2.11 on the maximum expected rank in an ideal"
+    },
+    "zh": {
+      "contribution": "Lean 将式 (14) 写为每个非空理想中存在一个平均秩达到所给下界的元素。统一取样范围是整个偏序集的线性扩张，编码时将从零开始的位置加一后取平均。",
+      "credit": "Max Aires 与 Jeff Kahn 在 arXiv:2509.11549v1 中将猜想归于 Jeff Kahn，并指向较早出现该猜想的文献 [8] 和 [4]。原文通过引理 5.2(a) 引用 Richard Stanley 的秩分布对数凹性处理整个偏序集的特例。",
+      "motivation": "论文研究平均秩相邻间隙与偏序集宽度的关系。若每个理想的最大平均秩都达到这条下界，作者指出可进一步得到随宽度线性增长的间隙上界。",
+      "statement": "证明对每个有限偏序集 \\(P\\) 及其任意非空理想 \\(A\\)，都有\n\\[\n\\max_{x\\in A} h_P(x)\\ge |A|-|\\max(A)|+1.\n\\]",
+      "title": "理想中最大平均秩的下界（Aires–Kahn 猜想 2.11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-044333-F543-AiresKahnIdealMaximumExpectedRank",
+  "review_scope": {
+    "boundary_cases": "The empty ideal has no maximum and is excluded by A.Nonempty. A singleton, a chain, an antichain and the whole carrier are covered when the stated premises hold.",
+    "correspondence": {
+      "conclusion": "The manuscript gives a lower bound on the maximum expected rank over A. Lean places the same cardinality expression on the left of a weak inequality and an element’s expected rank on the right.",
+      "correspondence": "The maximum rank over a finite nonempty ideal is attained. Therefore the lower bound on that maximum is equivalent to Lean’s existence of an element in A with expected rank at least the bound.",
+      "definitions": "The ambient finite poset gives all order-preserving bijections to one-based positions. The expected rank is their uniform arithmetic mean, and maximal elements are measured within the chosen ideal.",
+      "hypotheses": "The quantified set is a downward-closed nonempty subset of an arbitrary finite partial order. The type and its instances specify that domain directly.",
+      "reviewer": "site-review-LfOeeqQQD-GZs8mN5r6jsrWtD5swYvuj35DWbtC3Wus",
+      "scope": "The statement covers A equal to P and all nonempty proper ideals within P. The paper’s ensuing suggested deficit bound and its width-two case are distinct follow-up questions.",
+      "source_statement": "Aires and Kahn, arXiv:2509.11549v1, §2, Conjecture 2.11, equation (14), p. 7. The linear-extension convention and the other definitions are on pp. 1 and 5."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own extension enumeration, expected rank, and maximal-element filter. The source’s whole-poset special case uses Lemma 5.2(a) and reversal of the order.",
+    "domains": "P is a type equipped with Fintype and PartialOrder, A is a Finset of elements of P, positions range over Fin of the cardinality of P, and expected ranks and cardinality arithmetic are real-valued.",
+    "nonvacuity": "Every finite poset admits a linear extension. A singleton poset with its full ideal meets the assumptions and has a unique extension in which the sole element has rank one.",
+    "preparer": "site-publication-b2c45a48294d66b940f51947c30f63e79713a4ce",
+    "reviewer": "site-review-LfOeeqQQD-GZs8mN5r6jsrWtD5swYvuj35DWbtC3Wus",
+    "source_sha256": "b371dfa18409c59c4e0ae9336262957a1bc623a68cacb58d3ff21f594ffe7f9e",
+    "target_digest": "fef98da95661c9d6a5c9748938972fdcd3d0a2e93ebdf4dd47d9e5e92070aac7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Max Aires",
+      "Jeff Kahn"
+    ],
+    "locator": "§2, Conjecture 2.11, equation (14), printed and PDF p. 7. See §1, pp. 1 and 5, for linear extensions, ideals, maximal elements and average height.",
+    "path": "README.md",
+    "prior_credit": "Aires and Kahn attribute the conjecture to Jeff Kahn and cite earlier appearances in references [8] and [4]. They note that the special case A = P follows from Stanley’s rank log-concavity via Lemma 5.2(a).",
+    "revision": "b2c45a48294d66b940f51947c30f63e79713a4ce",
+    "sha256": "b371dfa18409c59c4e0ae9336262957a1bc623a68cacb58d3ff21f594ffe7f9e"
+  },
+  "source_digest": "b371dfa18409c59c4e0ae9336262957a1bc623a68cacb58d3ff21f594ffe7f9e",
+  "sources": {
+    "README.md": {
+      "sha256": "b371dfa18409c59c4e0ae9336262957a1bc623a68cacb58d3ff21f594ffe7f9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Linear extensions of the ambient poset, encoded by zero-based positions. -/\nnoncomputable def AiresKahnIdeal.linearExtensions (P : Type*) [Fintype P] [PartialOrder P] :\n    Finset (P → Fin (Fintype.card P)) := by\n  classical\n  exact Finset.univ.filter (fun f => Function.Bijective f ∧ StrictMono f)\n\n/-- The mean one-based rank in the uniform linear extension of the ambient poset. -/\nnoncomputable def AiresKahnIdeal.expectedRank {P : Type*} [Fintype P] [PartialOrder P]\n    (x : P) : ℝ :=\n  let extensions := AiresKahnIdeal.linearExtensions P\n  (extensions.sum fun f => ((f x).val : ℝ) + 1) / (extensions.card : ℝ)\n\n/-- Elements of the given finite set with no strictly greater element in that set. -/\nnoncomputable def AiresKahnIdeal.maximalElements {P : Type*} [PartialOrder P]\n    (A : Finset P) : Finset P := by\n  classical\n  exact A.filter (fun x => ∀ y ∈ A, ¬ x < y)\n\n/-- Aires and Kahn, Conjecture 2.11, equation (14). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Type*) [Fintype P] [PartialOrder P] (A : Finset P),\n    A.Nonempty →\n    (∀ {x y : P}, x ≤ y → y ∈ A → x ∈ A) →\n    ∃ x ∈ A,\n      (A.card : ℝ) - ((AiresKahnIdeal.maximalElements A).card : ℝ) + 1 ≤\n        AiresKahnIdeal.expectedRank x\n",
+    "state": "preparing",
+    "target_digest": "fef98da95661c9d6a5c9748938972fdcd3d0a2e93ebdf4dd47d9e5e92070aac7"
+  },
+  "target_id": "proposition"
+}
