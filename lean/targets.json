@@ -24,6 +24,30 @@
           "value": "该不等式只用下闭集的极大元个数控制集合大小与其最大平均秩之差。将其用于按平均秩排序的初始段，并在对偶偏序集中用于其补集，可推出 \\(\\operatorname{gap}(P)\\le 2w(P)-1\\)，其中 \\(w(P)\\) 是偏序集的宽度。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty ideal has no maximum and is excluded by A.Nonempty. A singleton, a chain, an antichain and the whole carrier are covered when the stated premises hold.",
+        "correspondence": {
+          "conclusion": "The manuscript gives a lower bound on the maximum expected rank over A. Lean places the same cardinality expression on the left of a weak inequality and an element’s expected rank on the right.",
+          "correspondence": "The maximum rank over a finite nonempty ideal is attained. Therefore the lower bound on that maximum is equivalent to Lean’s existence of an element in A with expected rank at least the bound.",
+          "definitions": "The ambient finite poset gives all order-preserving bijections to one-based positions. The expected rank is their uniform arithmetic mean, and maximal elements are measured within the chosen ideal.",
+          "hypotheses": "The quantified set is a downward-closed nonempty subset of an arbitrary finite partial order. The type and its instances specify that domain directly.",
+          "reviewer": "site-review-LfOeeqQQD-GZs8mN5r6jsrWtD5swYvuj35DWbtC3Wus",
+          "scope": "The statement covers A equal to P and all nonempty proper ideals within P. The paper’s ensuing suggested deficit bound and its width-two case are distinct follow-up questions.",
+          "source_statement": "Aires and Kahn, arXiv:2509.11549v1, §2, Conjecture 2.11, equation (14), p. 7. The linear-extension convention and the other definitions are on pp. 1 and 5."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own extension enumeration, expected rank, and maximal-element filter. The source’s whole-poset special case uses Lemma 5.2(a) and reversal of the order.",
+        "domains": "P is a type equipped with Fintype and PartialOrder, A is a Finset of elements of P, positions range over Fin of the cardinality of P, and expected ranks and cardinality arithmetic are real-valued.",
+        "evidence": {
+          "audit_sha256": "03bd1214e5fe195104fd00bf3006d43337180a901088dbf8f86c7055f8a67ea5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "515e3e32decf6b61dbfa2ab784cc11ac5fba114984d4b5bfdf709dd8452d64bc"
+        },
+        "nonvacuity": "Every finite poset admits a linear extension. A singleton poset with its full ideal meets the assumptions and has a unique extension in which the sole element has rank one.",
+        "preparer": "site-publication-b2c45a48294d66b940f51947c30f63e79713a4ce",
+        "reviewer": "site-review-LfOeeqQQD-GZs8mN5r6jsrWtD5swYvuj35DWbtC3Wus",
+        "source_sha256": "b371dfa18409c59c4e0ae9336262957a1bc623a68cacb58d3ff21f594ffe7f9e",
+        "target_digest": "fef98da95661c9d6a5c9748938972fdcd3d0a2e93ebdf4dd47d9e5e92070aac7"
+      },
       "source": {
         "authors": [
           "Max Aires",
@@ -35,7 +59,7 @@
         "revision": "b2c45a48294d66b940f51947c30f63e79713a4ce",
         "sha256": "b371dfa18409c59c4e0ae9336262957a1bc623a68cacb58d3ff21f594ffe7f9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fef98da95661c9d6a5c9748938972fdcd3d0a2e93ebdf4dd47d9e5e92070aac7"
     }
   }
