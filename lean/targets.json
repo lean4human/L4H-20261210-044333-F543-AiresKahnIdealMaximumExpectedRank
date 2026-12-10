@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-044333-F543-AiresKahnIdealMaximumExpectedRank",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every finite poset \\(P\\) and every nonempty ideal \\(A\\) of \\(P\\),\n\\[\n\\max_{x\\in A} h_P(x)\\ge |A|-|\\max(A)|+1.\n\\]",
+          "title": "Aires–Kahn Conjecture 2.11 on the maximum expected rank in an ideal",
+          "value": "The inequality bounds the deficit between the size of a down-set and its largest expected rank using only the number of its maximal elements. Applying it to initial segments of the expected-rank order and to their complements in the dual poset would give \\(\\operatorname{gap}(P)\\le 2w(P)-1\\), where \\(w(P)\\) is the width."
+        },
+        "zh": {
+          "statement": "证明对每个有限偏序集 \\(P\\) 及其任意非空理想 \\(A\\)，都有\n\\[\n\\max_{x\\in A} h_P(x)\\ge |A|-|\\max(A)|+1.\n\\]",
+          "title": "理想中最大平均秩的下界（Aires–Kahn 猜想 2.11）",
+          "value": "该不等式只用下闭集的极大元个数控制集合大小与其最大平均秩之差。将其用于按平均秩排序的初始段，并在对偶偏序集中用于其补集，可推出 \\(\\operatorname{gap}(P)\\le 2w(P)-1\\)，其中 \\(w(P)\\) 是偏序集的宽度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Max Aires",
+          "Jeff Kahn"
+        ],
+        "locator": "§2, Conjecture 2.11, equation (14), printed and PDF p. 7. See §1, pp. 1 and 5, for linear extensions, ideals, maximal elements and average height.",
+        "path": "README.md",
+        "prior_credit": "Aires and Kahn attribute the conjecture to Jeff Kahn and cite earlier appearances in references [8] and [4]. They note that the special case A = P follows from Stanley’s rank log-concavity via Lemma 5.2(a).",
+        "revision": "b2c45a48294d66b940f51947c30f63e79713a4ce",
+        "sha256": "b371dfa18409c59c4e0ae9336262957a1bc623a68cacb58d3ff21f594ffe7f9e"
+      },
+      "state": "preparing",
+      "target_digest": "fef98da95661c9d6a5c9748938972fdcd3d0a2e93ebdf4dd47d9e5e92070aac7"
+    }
+  }
 }
